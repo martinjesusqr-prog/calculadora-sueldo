@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora de Sueldo Líquido Chile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app {
+      background: #ffffff;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 1.8rem 1.8rem 2.1rem;
+      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    .app-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .app-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.35rem;
+    }
+
+    .app-subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: #e5f3ff;
+      color: #1d4ed8;
+      font-weight: 600;
+      margin-left: 0.25rem;
+      vertical-align: middle;
+    }
+
+    form {
+      margin-bottom: 1.5rem;
+    }
+
+    .field-group {
+      margin-bottom: 1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.35rem;
+    }
+
+    .field-label span {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-left: 0.25rem;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .param-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .param-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background-color: #f9fafb;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37,99,235,0.25);
+      background-color: #ffffff;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 0.9rem;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 0.3rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+      opacity: 0.96;
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+      opacity: 1;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 0.3rem;
+      line-height: 1.4;
+    }
+
+    .result-card {
+      background: #f9fafb;
+      border-radius: 1rem;
+      padding: 1rem 1rem 0.9rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .result-pill {
+      font-size: 0.8rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .liquido {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #16a34a;
+      margin-bottom: 0.3rem;
+    }
+
+    .liquido-label {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 0.6rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+      color: #4b5563;
+    }
+
+    .summary-row strong {
+      font-weight: 600;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 0.5rem 0 0.5rem;
+    }
+
+    .discounts-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+    }
+
+    .discounts-table th,
+    .discounts-table td {
+      padding: 0.25rem 0.15rem;
+      text-align: left;
+    }
+
+    .discounts-table th {
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .discounts-table td:last-child,
+    .discounts-table th:last-child {
+      text-align: right;
+    }
+
+    .note {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-top: 0.4rem;
+      line-height: 1.4;
+    }
+
+    .error {
+      font-size: 0.8rem;
+      color: #b91c1c;
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 480px) {
+      .app {
+        padding: 1.2rem 1.2rem 1.5rem;
+      }
+      .app-title {
+        font-size: 1.2rem;
+      }
+      .param-label {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-title">
+        Calculadora de Sueldo Líquido Chile
+        <span class="badge">versión simple</span>
+      </div>
+      <p class="app-subtitle">
+        Ingresa tu sueldo bruto mensual y obtén una estimación de tu sueldo líquido, con los descuentos previsionales
+        básicos considerados (AFP, salud y seguro de cesantía).
+      </p>
+    </header>
+
+    <form id="salary-form">
+      <!-- SUELDO BRUTO -->
+      <div class="field-group">
+        <label for="bruto" class="field-label">
+          Sueldo bruto mensual (CLP)
+          <span>monto antes de descuentos</span>
+        </label>
+        <input
+          type="text"
+          id="bruto"
+          inputmode="numeric"
+          placeholder="Ej: 1.000.000"
+          autocomplete="off"
+        />
+        <p class="helper-text">
+          Solo se usa como referencia. No ingreses comisiones variables si quieres una estimación conservadora.
+        </p>
+      </div>
+
+      <!-- TIPO DE CONTRATO -->
+      <div class="field-group">
+        <label for="contrato" class="field-label">
+          Tipo de contrato
+        </label>
+        <select id="contrato">
+          <option value="indefinido">Indefinido (incluye seguro de cesantía trabajador)</option>
+          <option value="plazo">Plazo fijo / honorarios (sin seguro trabajador)</option>
+        </select>
+        <p class="helper-text">
+          Indefinido: descuenta AFP + salud + seguro de cesantía del trabajador. <br>
+          Plazo fijo / honorarios: en este modelo solo se descuenta AFP + salud (sin seguro trabajador).
+        </p>
+      </div>
+
+      <!-- PARÁMETROS -->
+      <div class="field-group">
+        <label class="field-label">
+          Parámetros considerados
+          <span>puedes ajustarlos si quieres afinar el cálculo</span>
+        </label>
+        <div class="input-row">
+          <div class="param-item">
+            <span class="param-label">AFP (%)</span>
+            <input
+              type="number"
+              id="afp"
+              min="0"
+              max="30"
+              step="0.1"
+              value="10"
+              placeholder="Ej: 10"
+              title="Porcentaje AFP"
+            />
+          </div>
+          <div class="param-item">
+            <span class="param-label">Salud (%)</span>
+            <input
+              type="number"
+              id="salud"
+              min="0"
+              max="30"
+              step="0.1"
+              value="7"
+              placeholder="Ej: 7"
+              title="Porcentaje salud"
+            />
+          </div>
+          <div class="param-item">
+            <span class="param-label">Cesantía (%)</span>
+            <input
+              type="number"
+              id="cesantia"
+              min="0"
+              max="5"
+              step="0.1"
+              value="0.6"
+              placeholder="Ej: 0.6"
+              title="Porcentaje seguro de cesantía trabajador"
+            />
+          </div>
+        </div>
+        <p class="helper-text">
+          Valores por defecto: AFP 10%, salud 7%, seguro cesantía trabajador 0,6% (solo para contrato indefinido).
+        </p>
+      </div>
+
+      <button type="submit">Calcular sueldo líquido</button>
+      <p id="error" class="error" style="display: none;"></p>
+    </form>
+
+    <!-- RESULTADOS -->
+    <section class="result-card" id="result-card" style="display: none;">
+      <div class="result-header">
+        <div>
+          <p class="result-title">Resultado estimado</p>
+        </div>
+        <div class="result-pill" id="result-contract-label"></div>
+      </div>
+
+      <p class="liquido" id="liquido"></p>
+      <p class="liquido-label">Monto aproximado a recibir “en la mano” (sin considerar impuestos a la renta).</p>
+
+      <div class="summary-row">
+        <span>Sueldo bruto</span>
+        <strong id="bruto-resumen"></strong>
+      </div>
+      <div class="summary-row">
+        <span>Total descuentos previsionales</span>
+        <strong id="descuentos-totales"></strong>
+      </div>
+
+      <div class="divider"></div>
+
+      <table class="discounts-table">
+        <thead>
+          <tr>
+            <th>Descuento</th>
+            <th>Tasa</th>
+            <th>Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AFP</td>
+            <td id="afp-rate-cell"></td>
+            <td id="afp-monto-cell"></td>
+          </tr>
+          <tr>
+            <td>Salud</td>
+            <td id="salud-rate-cell"></td>
+            <td id="salud-monto-cell"></td>
+          </tr>
+          <tr>
+            <td>Seguro cesantía (trabajador)</td>
+            <td id="cesantia-rate-cell"></td>
+            <td id="cesantia-monto-cell"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">
+        Esta es una estimación simplificada solo con cotizaciones previsionales básicas.
+        No considera tramos de impuesto a la renta ni particularidades específicas de tu contrato, AFP o plan de salud.
+        Para decisiones importantes, verifica la información con un profesional o simuladores oficiales.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    function formatCLP(value) {
+      if (isNaN(value)) return "-";
+      return value.toLocaleString("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
+    }
+
+    // Formatear el input mientras escribes: 1000000 → 1.000.000
+    const brutoInput = document.getElementById("bruto");
+
+    brutoInput.addEventListener("input", function (e) {
+      let digits = e.target.value.replace(/\D/g, "");
+      if (!digits) {
+        e.target.value = "";
+        return;
+      }
+      const number = parseInt(digits, 10);
+      e.target.value = number.toLocaleString("es-CL");
+    });
+
+    document.getElementById("salary-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const contrato = document.getElementById("contrato").value;
+      const afpInput = document.getElementById("afp");
+      const saludInput = document.getElementById("salud");
+      const cesantiaInput = document.getElementById("cesantia");
+      const errorEl = document.getElementById("error");
+
+      const brutoDigits = brutoInput.value.replace(/\D/g, "");
+      const bruto = parseFloat(brutoDigits);
+
+      const afpRate = parseFloat(afpInput.value) / 100;
+      const saludRate = parseFloat(saludInput.value) / 100;
+      const cesantiaRate = parseFloat(cesantiaInput.value) / 100;
+
+      if (isNaN(bruto) || bruto <= 0) {
+        errorEl.textContent = "Ingresa un sueldo bruto válido mayor a 0.";
+        errorEl.style.display = "block";
+        document.getElementById("result-card").style.display = "none";
+        return;
+      }
+
+      if (isNaN(afpRate) || isNaN(saludRate) || isNaN(cesantiaRate)) {
+        errorEl.textContent = "Revisa los porcentajes de AFP, salud y cesantía.";
+        errorEl.style.display = "block";
+        document.getElementById("result-card").style.display = "none";
+        return;
+      }
+
+      errorEl.style.display = "none";
+
+      // Cálculos
+      const afpMonto = bruto * afpRate;
+      const saludMonto = bruto * saludRate;
+      const cesantiaMonto = contrato === "indefinido" ? bruto * cesantiaRate : 0;
+      const descuentosTotales = afpMonto + saludMonto + cesantiaMonto;
+      const liquido = bruto - descuentosTotales;
+
+      // Actualizar UI
+      document.getElementById("liquido").textContent = formatCLP(liquido);
+      document.getElementById("bruto-resumen").textContent = formatCLP(bruto);
+      document.getElementById("descuentos-totales").textContent = formatCLP(descuentosTotales);
+
+      document.getElementById("afp-rate-cell").textContent = (afpRate * 100).toFixed(1) + " %";
+      document.getElementById("salud-rate-cell").textContent = (saludRate * 100).toFixed(1) + " %";
+      document.getElementById("cesantia-rate-cell").textContent =
+        contrato === "indefinido" ? (cesantiaRate * 100).toFixed(1) + " %" : "0 %";
+
+      document.getElementById("afp-monto-cell").textContent = formatCLP(afpMonto);
+      document.getElementById("salud-monto-cell").textContent = formatCLP(saludMonto);
+      document.getElementById("cesantia-monto-cell").textContent = formatCLP(cesantiaMonto);
+
+      document.getElementById("result-contract-label").textContent =
+        contrato === "indefinido" ? "Contrato indefinido" : "Plazo fijo / honorarios";
+
+      document.getElementById("result-card").style.display = "block";
+    });
+  </script>
+</body>
+</html>
+
