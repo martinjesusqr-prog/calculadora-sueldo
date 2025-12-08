@@ -1,18 +1,21 @@
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <title>Calculadora de Sueldo Líquido Chile</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ68KDYBWJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-PJ68KDYBWJ');
-</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ68KDYBWJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PJ68KDYBWJ');
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -32,7 +35,7 @@
 
     .app {
       background: #ffffff;
-      max-width: 600px;
+      max-width: 650px;
       width: 100%;
       border-radius: 18px;
       padding: 1.8rem 1.8rem 2.1rem;
@@ -263,6 +266,50 @@
       margin-top: 0.3rem;
     }
 
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* Radios de gratificación */
+
+    .radio-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #4b5563;
+      cursor: pointer;
+    }
+
+    .radio-main {
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: #111827;
+    }
+
+    .radio-desc {
+      font-size: 0.78rem;
+      color: #6b7280;
+      line-height: 1.3;
+    }
+
+    .radio-option input[type="radio"] {
+      width: auto;
+      margin-top: 0.12rem;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
     @media (max-width: 480px) {
       .app {
         padding: 1.2rem 1.2rem 1.5rem;
@@ -284,27 +331,57 @@
         <span class="badge">versión simple</span>
       </div>
       <p class="app-subtitle">
-        Ingresa tu sueldo bruto mensual y obtén una estimación de tu sueldo líquido, con los descuentos previsionales
-        básicos considerados (AFP, salud y seguro de cesantía).
+        Ingresa tu sueldo base y una estimación de tus descuentos previsionales para calcular cuánto podrías recibir
+        “en la mano”. Esta herramienta es referencial y no reemplaza tu liquidación oficial.
       </p>
     </header>
 
     <form id="salary-form">
-      <!-- SUELDO BRUTO -->
+      <!-- SUELDO BASE -->
       <div class="field-group">
-        <label for="bruto" class="field-label">
-          Sueldo bruto mensual (CLP)
+        <label for="base" class="field-label">
+          Sueldo base mensual (CLP)
           <span>monto antes de descuentos</span>
         </label>
         <input
           type="text"
-          id="bruto"
+          id="base"
           inputmode="numeric"
-          placeholder="Ej: 1.000.000"
+          placeholder="Ej: 529.000"
           autocomplete="off"
         />
         <p class="helper-text">
-          Solo se usa como referencia. No ingreses comisiones variables si quieres una estimación conservadora.
+          Corresponde al sueldo base imponible de tu contrato. Si tu sueldo “incluye gratificación”, usa el valor total
+          que aparece como remuneración base en tu liquidación.
+        </p>
+      </div>
+
+      <!-- GRATIFICACIÓN: SÍ / NO -->
+      <div class="field-group">
+        <label class="field-label">
+          ¿Recibes gratificación mensual imponible?
+        </label>
+        <div class="radio-row">
+          <label class="radio-option">
+            <input type="radio" name="gratificacion-opcion" value="no" checked />
+            <div>
+              <div class="radio-main">No</div>
+              <div class="radio-desc">o ya viene incluida en tu sueldo base.</div>
+            </div>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="gratificacion-opcion" value="si" />
+            <div>
+              <div class="radio-main">Sí</div>
+              <div class="radio-desc">usar una estimación simple (≈25% del sueldo base).</div>
+            </div>
+          </label>
+        </div>
+        <p class="helper-text">
+          En muchas empresas la gratificación legal se paga prorrateada mes a mes y es imponible. Aquí, si eliges “Sí”,
+          se estima como un 25% adicional sobre tu sueldo base. Para conocer el monto real, consulta directamente en el
+          área de Recursos Humanos o Remuneraciones de tu empresa.
         </p>
       </div>
 
@@ -370,6 +447,25 @@
             />
           </div>
         </div>
+
+        <!-- SELECTOR AFP -->
+        <div style="margin-top:0.6rem;">
+          <span class="param-label">Selecciona tu AFP (opcional)</span>
+          <select id="afp-select">
+            <option value="">Elegir AFP…</option>
+            <option value="modelo">AFP Modelo</option>
+            <option value="habitat">AFP Hábitat</option>
+            <option value="cuprum">AFP Cuprum</option>
+            <option value="capital">AFP Capital</option>
+            <option value="planvital">AFP PlanVital</option>
+            <option value="provida">AFP ProVida</option>
+          </select>
+          <p class="helper-text">
+            Si eliges una AFP, se rellenará automáticamente el porcentaje en el campo AFP (%). Los valores son
+            referenciales; revisa siempre las tasas vigentes en tu AFP.
+          </p>
+        </div>
+
         <p class="helper-text">
           Valores por defecto: AFP 10%, salud 7%, seguro cesantía trabajador 0,6% (solo para contrato indefinido).
         </p>
@@ -389,10 +485,13 @@
       </div>
 
       <p class="liquido" id="liquido"></p>
-      <p class="liquido-label">Monto aproximado a recibir “en la mano” (sin considerar impuestos a la renta).</p>
+      <p class="liquido-label">
+        Monto aproximado a recibir “en la mano”, considerando solo descuentos previsionales básicos
+        (no incluye impuesto a la renta ni otros descuentos voluntarios).
+      </p>
 
       <div class="summary-row">
-        <span>Sueldo bruto</span>
+        <span>Sueldo imponible considerado</span>
         <strong id="bruto-resumen"></strong>
       </div>
       <div class="summary-row">
@@ -430,11 +529,16 @@
       </table>
 
       <p class="note">
-        Esta es una estimación simplificada solo con cotizaciones previsionales básicas.
-        No considera tramos de impuesto a la renta ni particularidades específicas de tu contrato, AFP o plan de salud.
-        Para decisiones importantes, verifica la información con un profesional o simuladores oficiales.
+        Esta es una estimación simplificada y referencial. La gratificación, los porcentajes de AFP, salud y seguro
+        de cesantía, así como el impuesto a la renta, pueden variar según tu contrato, tu AFP, tu sistema de salud,
+        topes imponibles y las políticas de tu empresa. Ante dudas, consulta siempre en Recursos Humanos o
+        Remuneraciones.
       </p>
     </section>
+
+    <footer>
+      © 2025 Sueldo en Mano – Simulador referencial de sueldo líquido en Chile.
+    </footer>
   </div>
 
   <script>
@@ -443,37 +547,74 @@
       return value.toLocaleString("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
     }
 
-    // Formatear el input mientras escribes: 1000000 → 1.000.000
-    const brutoInput = document.getElementById("bruto");
+    // Input de sueldo base con formato 1.000.000
+    const baseInput = document.getElementById("base");
 
-    brutoInput.addEventListener("input", function (e) {
-      let digits = e.target.value.replace(/\D/g, "");
-      if (!digits) {
-        e.target.value = "";
-        return;
+    function attachFormatListener(input) {
+      input.addEventListener("input", function (e) {
+        let digits = e.target.value.replace(/\D/g, "");
+        if (!digits) {
+          e.target.value = "";
+          return;
+        }
+        const number = parseInt(digits, 10);
+        e.target.value = number.toLocaleString("es-CL");
+      });
+    }
+
+    attachFormatListener(baseInput);
+
+    // AFP select → rellena porcentaje
+    const afpInput = document.getElementById("afp");
+    const afpSelect = document.getElementById("afp-select");
+
+    // Porcentajes referenciales (actualízalos si quieres máxima precisión)
+    const afpPorcentajes = {
+      modelo: 10.58,
+      habitat: 10.69,
+      cuprum: 10.82,
+      capital: 11.44,
+      planvital: 11.16,
+      provida: 10.79
+    };
+
+    afpSelect.addEventListener("change", function () {
+      const key = afpSelect.value;
+      if (!key) return;
+      const pct = afpPorcentajes[key];
+      if (pct) {
+        afpInput.value = pct.toString();
       }
-      const number = parseInt(digits, 10);
-      e.target.value = number.toLocaleString("es-CL");
     });
 
     document.getElementById("salary-form").addEventListener("submit", function (event) {
       event.preventDefault();
 
       const contrato = document.getElementById("contrato").value;
-      const afpInput = document.getElementById("afp");
       const saludInput = document.getElementById("salud");
       const cesantiaInput = document.getElementById("cesantia");
       const errorEl = document.getElementById("error");
 
-      const brutoDigits = brutoInput.value.replace(/\D/g, "");
-      const bruto = parseFloat(brutoDigits);
+      // Sueldo base
+      const baseDigits = baseInput.value.replace(/\D/g, "");
+      const base = baseDigits ? parseFloat(baseDigits) : 0;
+
+      // Opción de gratificación
+      const gratOpcionEl = document.querySelector('input[name="gratificacion-opcion"]:checked');
+      const gratOpcion = gratOpcionEl ? gratOpcionEl.value : "no";
+      let gratificacion = 0;
+      if (gratOpcion === "si") {
+        gratificacion = base * 0.25; // estimación simple 25%
+      }
+
+      const imponible = base + gratificacion;
 
       const afpRate = parseFloat(afpInput.value) / 100;
       const saludRate = parseFloat(saludInput.value) / 100;
       const cesantiaRate = parseFloat(cesantiaInput.value) / 100;
 
-      if (isNaN(bruto) || bruto <= 0) {
-        errorEl.textContent = "Ingresa un sueldo bruto válido mayor a 0.";
+      if (isNaN(imponible) || imponible <= 0) {
+        errorEl.textContent = "Ingresa un sueldo base válido mayor a 0.";
         errorEl.style.display = "block";
         document.getElementById("result-card").style.display = "none";
         return;
@@ -488,22 +629,22 @@
 
       errorEl.style.display = "none";
 
-      // Cálculos
-      const afpMonto = bruto * afpRate;
-      const saludMonto = bruto * saludRate;
-      const cesantiaMonto = contrato === "indefinido" ? bruto * cesantiaRate : 0;
+      // Cálculos sobre el imponible (base + gratificación estimada)
+      const afpMonto = imponible * afpRate;
+      const saludMonto = imponible * saludRate;
+      const cesantiaMonto = contrato === "indefinido" ? imponible * cesantiaRate : 0;
       const descuentosTotales = afpMonto + saludMonto + cesantiaMonto;
-      const liquido = bruto - descuentosTotales;
+      const liquido = imponible - descuentosTotales;
 
       // Actualizar UI
       document.getElementById("liquido").textContent = formatCLP(liquido);
-      document.getElementById("bruto-resumen").textContent = formatCLP(bruto);
+      document.getElementById("bruto-resumen").textContent = formatCLP(imponible);
       document.getElementById("descuentos-totales").textContent = formatCLP(descuentosTotales);
 
-      document.getElementById("afp-rate-cell").textContent = (afpRate * 100).toFixed(1) + " %";
-      document.getElementById("salud-rate-cell").textContent = (saludRate * 100).toFixed(1) + " %";
+      document.getElementById("afp-rate-cell").textContent = (afpRate * 100).toFixed(2) + " %";
+      document.getElementById("salud-rate-cell").textContent = (saludRate * 100).toFixed(2) + " %";
       document.getElementById("cesantia-rate-cell").textContent =
-        contrato === "indefinido" ? (cesantiaRate * 100).toFixed(1) + " %" : "0 %";
+        contrato === "indefinido" ? (cesantiaRate * 100).toFixed(2) + " %" : "0 %";
 
       document.getElementById("afp-monto-cell").textContent = formatCLP(afpMonto);
       document.getElementById("salud-monto-cell").textContent = formatCLP(saludMonto);
@@ -517,4 +658,3 @@
   </script>
 </body>
 </html>
-
